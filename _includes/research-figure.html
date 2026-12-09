@@ -1,0 +1,10 @@
+{% assign image_path = '/assets/img/research/' | append: include.asset %}
+<figure class="research-figure">
+  <a href="{{ image_path | append: '.gif' | relative_url }}" aria-label="Open animation: {{ include.title }}">
+    <picture>
+      <source media="(prefers-reduced-motion: reduce)" srcset="{{ image_path | append: '.png' | relative_url }}">
+      <img src="{{ image_path | append: '.gif' | relative_url }}" width="{{ include.width }}" height="{{ include.height }}" loading="lazy" alt="{{ include.alt }}">
+    </picture>
+  </a>
+  <figcaption><strong>{{ include.title }}</strong> {{ include.caption }}</figcaption>
+</figure>

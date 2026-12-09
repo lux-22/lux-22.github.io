@@ -24,6 +24,12 @@
   color: #ffffff;
 }
 
+@media (prefers-color-scheme: dark) {
+  .page-tabs a.active {
+    color: #101820;
+  }
+}
+
 .page-tabs a:hover {
   text-decoration: none;
   opacity: 0.85;

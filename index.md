@@ -2,11 +2,6 @@
 layout: homepage
 ---
 
-<div class="page-tabs">
-  <a class="tab active" href="{{ '/' | relative_url }}">Home</a>
-  <a class="tab" href="{{ '/publications.html' | relative_url }}">Publications</a>
-</div>
-
 ## About Me
 
 I build high-performance computational systems for modeling complex systems under uncertainty — from reactive-flow solvers in C++ to data-driven models for forecasting and decision-making. My work spans numerical methods, large-scale parallel computing, and machine learning, with recent focus on probabilistic forecasting, market microstructure, and automated decision systems.
