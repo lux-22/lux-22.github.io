@@ -6,7 +6,7 @@ layout: homepage
 
 <article class="research-project">
   <h3>Large-eddy simulation of low-Mach flames</h3>
-  <p>A variable-density flow solver couples turbulent mixing, combustion, and heat transfer. The three cases are the UMD line burner and two NIST experiments: a methanol pool fire and a parallel panel fire.</p>
+  <p>Modeling fires involves coupled turbulence, combustion, radiation, pyrolysis, and other physical processes, and computational fluid dynamics has become an indispensable tool for the scientists, engineers, and consultants, including property insurers, who assess fire risk. To make high-fidelity simulation practical, I developed a GPU-accelerated, differentiable fire dynamics solver that runs on desktop GPUs and is orders of magnitude faster than existing fire-simulation codes, while enabling automated parameter calibration and inverse modeling. Below, the solver is applied to the UMD line burner and two NIST experiments: a methanol pool fire and a parallel panel fire.</p>
   <div class="research-fire-row">
     {% include research-figure.html asset="line-burner" width=600 height=720 title="UMD line burner" alt="Blue flame along a rectangular slot with orange flame tips that rise and fold." %}
     {% include research-figure.html asset="methanol-pool" width=568 height=720 title="NIST methanol pool fire" alt="A blue flame rises from a broad circular base into a narrow, flickering plume." %}
@@ -20,8 +20,7 @@ layout: homepage
 
 <article class="research-project">
   <h3>Radiation modeling and neural radiation solvers</h3>
-  <p>Radiation is the dominant mode of heat transfer in large fires. Predicting it requires non-gray models for the spectral absorption and emission of combustion gases and soot, and closures for turbulence–radiation and turbulence–soot interactions (TRI/TSI), which arise because radiative emission depends nonlinearly on fluctuating temperature, composition, and soot. This work assesses gas radiation models, from the weighted-sum-of-gray-gases to full-spectrum k-distribution models, in methanol pool fires, and develops a conditional source-term estimation approach to TRI in large-eddy simulations of fires that use the eddy dissipation concept.</p>
-  <p>Solving the radiative transfer equation is also often the most expensive step in a fire simulation. Neural operators trained on discrete ordinates solutions can replace the radiation solver inside CFD at a fraction of the cost. In the 2D pool fire below, a trained operator reproduces the irradiation from the discrete ordinates solver (fvDOM) on a snapshot held out from training.</p>
+  <p>Radiation is the dominant mode of heat transfer in large fires, and modeling it involves spectrally resolved absorption and emission, accurate and efficient solution of the radiative transfer equation, and subgrid-scale models for the interactions among turbulence, soot, and radiation. My work in this area has enabled nongray radiation models in an engineering fire CFD solver, developed neural surrogate radiation solvers, and advanced turbulence–radiation and turbulence–soot interaction (TRI/TSI) modeling in large-scale fires.</p>
   <div class="research-rad-row">
     {% include research-figure.html static=true asset="rad-temperature" width=600 height=444 title="Temperature" alt="Temperature field of a 2D pool fire: a hot, wavy flame near the base and cooler puffs rising above it." %}
     {% include research-figure.html static=true asset="rad-fvdom" width=532 height=444 title="Irradiation, fvDOM" alt="Irradiation field computed by the discrete ordinates solver, brightest around the hot flame region near the base." %}
@@ -38,7 +37,7 @@ layout: homepage
 
 <article class="research-project">
   <h3>Hydrodynamic stability of premixed flames</h3>
-  <p>Thermal expansion across a premixed flame amplifies small wrinkles on the front into cusps and cells, a mechanism known as the Darrieus–Landau instability. The wrinkles add flame surface and raise the burning rate, so large flames accelerate on their own; this self-acceleration is an early step toward the fast flames and detonations that drive explosion hazards, for example in hydrogen safety. The two cases are a planar flame and an expanding flame.</p>
+  <p>The Darrieus–Landau instability is an intrinsic instability of premixed flames, in which thermal expansion across the flame front amplifies small wrinkles into cusps and cells, adding flame surface and raising the burning rate so that large flames accelerate on their own. This self-acceleration drives rapid flame acceleration and contributes to explosion hazards such as lithium-ion battery fires and hydrogen–air explosions. I have studied these phenomena through theoretical and computational modeling, and the two cases below are a planar flame and an expanding flame.</p>
   <div class="research-dl-row">
     {% include research-figure.html static=true asset="dl-cusp-2d" width=698 height=874 title="Planar flame" alt="A gold flame front with a sharp upward cusp at the center; blue and red vorticity layers extend above the cusp, with streamlines bending through the front." %}
     {% include research-figure.html static=true asset="dl-expanding-2d" width=872 height=701 title="Expanding flame" alt="A circular flame front in gold with many scalloped cells and radial streaks of red and blue vorticity inside; an inset over the center magnifies two inward-pointing cusps at the top of the front." %}
