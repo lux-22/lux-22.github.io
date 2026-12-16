@@ -29,29 +29,56 @@
   margin-top: 0.5rem;
 }
 
-.research-fire-pair {
+/* All three fire renders are 720 px tall; column widths follow their widths (600, 568, 366) so they share one height. */
+.research-fire-row {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
+  grid-template-columns: minmax(0, 600fr) minmax(0, 568fr) minmax(0, 366fr);
+  gap: 0.75rem;
+  align-items: start;
 }
 
-.research-fire-pair img {
-  aspect-ratio: 5 / 6;
-  object-fit: contain;
-  background: black;
-}
-
-/* Column widths follow the image aspect ratios (698x874 and 886x680) so both figures share one height. */
-.research-dl-pair {
+/* Column widths follow the image aspect ratios (698x874, 872x701, 731x692) so the three figures share one height. */
+.research-dl-row {
   display: grid;
-  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.24fr) minmax(0, 1.06fr);
   gap: 1rem;
   align-items: start;
 }
 
+/* Radiation panels are 444 px tall; column widths follow their widths (600, 532, 525). */
+.research-rad-row {
+  display: grid;
+  grid-template-columns: minmax(0, 600fr) minmax(0, 532fr) minmax(0, 525fr);
+  gap: 0.75rem;
+  align-items: start;
+}
+
+/* Numbered references under a section's figures; numbers render as [1], [2], ... to match the text markers. */
+.research-refs {
+  list-style: none;
+  counter-reset: ref;
+  margin: 0.25rem 0 0;
+  padding: 0;
+  font-size: 0.85em;
+}
+
+.research-refs li {
+  counter-increment: ref;
+  position: relative;
+  padding-left: 2.2em;
+  margin-bottom: 0.35rem;
+}
+
+.research-refs li::before {
+  content: "[" counter(ref) "]";
+  position: absolute;
+  left: 0;
+}
+
 @media (max-width: 540px) {
-  .research-fire-pair,
-  .research-dl-pair {
+  .research-fire-row,
+  .research-rad-row,
+  .research-dl-row {
     grid-template-columns: 1fr;
     gap: 0;
   }

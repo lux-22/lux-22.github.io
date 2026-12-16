@@ -12,5 +12,5 @@
     </picture>
   </a>
   {% endif %}
-  <figcaption><strong>{{ include.title }}</strong> {{ include.caption }}</figcaption>
+  <figcaption><strong>{{ include.title }}</strong>{% if include.caption %} {{ include.caption }}{% endif %}</figcaption>
 </figure>
