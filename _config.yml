@@ -6,8 +6,8 @@ email: xiaoyilu90 (at) gmail.com
 
 # Search Engine Optimization (SEO)
 # The following information is used to improve the website traffic from search engines, e.g., Google.
-keywords: quantitative research, systematic trading, probabilistic forecasting, machine learning, computational modeling, scientific computing
-description: Computational researcher building systematic platforms for probabilistic forecasting and automated trading.
+keywords: computational combustion, fire safety, scientific machine learning, radiative heat transfer, computational fluid dynamics, high-performance computing
+description: Computational scientist working on reacting flows, fire safety, and scientific machine learning.
 canonical: https://lux-22.github.io/
 
 # Links 
@@ -55,6 +55,7 @@ exclude:
   - LICENSE
   - minimal-light.gemspec
   - html_source_file/
+  - assets/files/weather_prediction_architecture.html
   - vendor/
   - .sass-cache/
   - .jekyll-cache/
