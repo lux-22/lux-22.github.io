@@ -41,8 +41,17 @@
   background: black;
 }
 
+/* Column widths follow the image aspect ratios (698x874 and 886x680) so both figures share one height. */
+.research-dl-pair {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.3fr);
+  gap: 1rem;
+  align-items: start;
+}
+
 @media (max-width: 540px) {
-  .research-fire-pair {
+  .research-fire-pair,
+  .research-dl-pair {
     grid-template-columns: 1fr;
     gap: 0;
   }
